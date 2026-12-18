@@ -1,6 +1,6 @@
 # Mergui Boss front store
 
-Public website for Mergui Boss Money Exchange. React + Vite + Tailwind, built to static files for cPanel hosting.
+Public website for Mergui Boss Money Exchange. React + Vite + Tailwind, built to static files and deployed with Coolify.
 
 The customer app is a separate React Native app for Android and iPhone; this site links to it from the **Mergui Boss app** section.
 
@@ -15,33 +15,15 @@ npm run build      # type-check, then build to dist/
 npm run preview    # serve dist/ at http://localhost:4173
 ```
 
-## Deploy to cPanel (Z.com)
+## Deploy (Coolify)
 
-### Automatic (GitHub Actions)
+Coolify builds and serves the site from this repo. It is a static site:
 
-Every push to `main` builds the site and uploads `dist/` over FTP (`.github/workflows/deploy.yml`).
-It can also be run by hand from the repo's **Actions** tab → **Deploy to cPanel** → **Run workflow**.
+- Build command: `npm run build`
+- Output folder: `dist`
+- `VITE_RATES_URL` (optional) must be set in Coolify as a **build-time** variable, because Vite bakes it into the build. Without it the site shows sample rates.
 
-Set these once in GitHub → **Settings → Secrets and variables → Actions**:
-
-| Name | Kind | Value |
-|---|---|---|
-| `FTP_SERVER` | secret | FTP host from cPanel → FTP Accounts, e.g. `ftp.example.com` |
-| `FTP_USERNAME` | secret | FTP user, e.g. `deploy@example.com` |
-| `FTP_PASSWORD` | secret | FTP password |
-| `FTP_SERVER_DIR` | variable (optional) | Upload folder, ending in `/`. Default `/public_html/`; use `./` if the FTP account's home is already `public_html` |
-| `VITE_RATES_URL` | variable (optional) | Live rates endpoint; without it the site shows sample rates |
-
-If the upload fails with a TLS/certificate error, change `protocol: ftps` to `ftp` in the workflow.
-
-### Manual
-
-1. `npm run build`
-2. Upload **the contents of `dist/`** (including the hidden `.htaccess`) into `public_html`
-   using cPanel File Manager or FTP.
-3. `.htaccess` redirects HTTP to HTTPS.
-
-`.htaccess` also sends every page path to `index.html`, keeps `index.html` uncached so updates reach visitors immediately, and caches the hashed files in `assets/` for a year.
+`public/.htaccess` is only used if the site is served by Apache (for example cPanel). It redirects HTTP to HTTPS, sends every page path to `index.html`, keeps `index.html` uncached and caches the hashed files in `assets/` for a year. Other web servers ignore it.
 
 `public/sw.js` only exists to remove the service worker left by the earlier PWA version of the site from visitors' phones. It can be deleted a few months after launch.
 
