@@ -7,7 +7,6 @@ import { Converter } from './components/Converter';
 import { Services } from './components/Services';
 import { HowItWorks } from './components/HowItWorks';
 import { About, WhyUs } from './components/WhyUs';
-import { Membership } from './components/Membership';
 import { Reviews } from './components/Reviews';
 import { AppDownload } from './components/AppDownload';
 import { Contact, Faq } from './components/Contact';
@@ -40,7 +39,6 @@ export default function App() {
         <WhyUs />
         <Reviews />
         <About />
-        <Membership />
         <AppDownload />
         <Faq />
         <Contact />

@@ -9,7 +9,6 @@ export const NAV = [
   { id: 'convert', label: 'Calculator' },
   { id: 'services', label: 'Services' },
   { id: 'how', label: 'How it works' },
-  { id: 'membership', label: 'Membership' },
   { id: 'contact', label: 'Contact' },
 ];
 const IDS = ['top', ...NAV.map((n) => n.id)];
